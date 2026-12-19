@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القنديل العلوي — لوحتان تُقرآن غصناً غصناً</title>
+<meta name="description" content="القنديل العلوي: لوحتان متصلتان، جذع كل قنديل بيتٌ من الشعر وأغصانه أبياتٌ تتفرّع من كلماته. مرّر على أيّ غصنٍ ليظهر بيتُه.">
+<meta property="og:title" content="القنديل العلوي">
+<meta property="og:description" content="لوحتان متصلتان تُقرآن غصناً غصناً. مرّر على أيّ غصنٍ ليظهر بيتُه.">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#16242F">
+<link rel="preload" href="fonts/saad-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jarood.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Saad;src:url(fonts/saad-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Saad;src:url(fonts/saad-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Jarood;src:url(fonts/jarood.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Naskh;src:url(fonts/naskh.woff2) format("woff2");font-display:swap}
+:root{--bg:#16242F;--bg2:#13202B;--cream:#F3E9C0;--sand:#DFCF9E;--gold:#D9AE63;--gold2:#B08345;--glow:#F3D38C;--red:#8E1A1E;--ink:#1B2733;--line:rgba(217,174,99,.32)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:500 19px/1.9 Saad,"Sakkal Majalla","Geeza Pro",serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(1100px 620px at 50% 520px,rgba(217,174,99,.10),transparent 70%)}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- الرأس ---------- */
+.hero{text-align:center;padding:30px 0 0}
+.hero .k{color:var(--sand);font-size:20px;letter-spacing:0}
+.hero h1{font:400 clamp(60px,8vw,104px)/1.35 Jarood,Saad,serif;color:var(--gold);margin-top:-8px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold2);margin:0 auto 8px}
+.orn i{width:min(130px,22vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:9px;height:9px;background:var(--red);border:1.5px solid var(--gold);transform:rotate(45deg)}
+.hero p{font-size:22px;color:var(--cream)}
+.hero p span{color:var(--gold)}
+
+/* ---------- المسرح ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px) minmax(0,1fr);gap:10px 18px;align-items:center;margin-top:6px}
+.lan .box{max-width:calc((100vh - 330px)*.744);min-width:300px;margin:0 auto}
+.lan{position:relative;text-align:center}
+.lan .box{position:relative;transition:transform .9s cubic-bezier(.65,0,.2,1)}
+.lan.flip .box{transform:rotate(180deg)}
+.lan svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.lan figcaption{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.lan h2{font:400 40px/1.5 Jarood,Saad,serif;color:var(--gold)}
+.lan .n{color:var(--sand);font-size:18px}
+.btn{font:500 17px/1 Saad,serif;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:99px;padding:9px 16px 12px;cursor:pointer;transition:.2s}
+.btn:hover,.btn:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.lan.flip .btn{background:rgba(217,174,99,.14);border-color:var(--gold);color:var(--gold)}
+
+/* طبقات القنديل */
+.tw{fill:var(--cream);transition:fill .25s,opacity .25s}
+.br{fill:var(--ink);transition:fill .3s,opacity .3s}
+.band{fill:rgba(217,174,99,.18);stroke:var(--gold);stroke-opacity:.85;stroke-width:1.2;opacity:0;transition:opacity .25s,y .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1)}
+.glow{fill:none;stroke:var(--gold);stroke-opacity:.5;stroke-width:27;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.hit{fill:none;stroke:#000;stroke-opacity:0;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke;cursor:pointer;outline:none}
+.thit{fill:#000;fill-opacity:0;cursor:pointer;outline:none}
+svg.on .br{opacity:.26}
+svg.on .br.act{opacity:1;fill:var(--red)}
+svg.on .br.soft{opacity:.9;fill:var(--red)}
+svg.on .tw{opacity:.42}
+svg.on .tw.act{opacity:1;fill:var(--glow)}
+svg.on .band{opacity:1}
+.glow.act{opacity:1;animation:draw .85s cubic-bezier(.3,.7,.2,1) both}
+.glow.soft{opacity:.55}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+
+/* ---------- بطاقة البيت ---------- */
+#card{background:rgba(19,32,43,.95);border-radius:26px;box-shadow:0 0 0 1.5px var(--gold2),0 18px 50px rgba(0,0,0,.4);padding:22px 24px 28px;min-height:300px;
+  display:flex;flex-direction:column;justify-content:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#card .cap{font-size:16.5px;color:var(--sand);text-align:center;line-height:1.6;min-height:26px}
+#card .cap b{color:var(--gold);font-weight:500}
+.vs{font:400 clamp(25px,2.5vw,33px)/1.8 Naskh,Saad,serif;color:var(--cream);margin-top:12px}
+.vs .a{text-align:right}.vs .b{text-align:left;margin-top:6px}
+.vs .g{color:var(--gold)}
+.vs.two{font-size:clamp(20px,1.9vw,25px)}
+.vs.two .tag{font:500 15px/1.6 Saad,serif;color:var(--sand);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.vs.two .tag:first-child{border:0;margin-top:0;padding-top:0}
+.vs.two .row .b{margin-top:0}
+.idle{text-align:center;font-size:23px;line-height:1.8;color:var(--cream)}
+.idle small{display:block;font-size:17px;color:var(--sand);margin-top:8px}
+.idle .tch{display:none}
+.swap{animation:swap .32s ease both}
+@keyframes swap{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+
+/* ---------- الأقسام ---------- */
+section.sec{padding:74px 0 0;text-align:center}
+.sec h3{font:400 58px/1.5 Jarood,Saad,serif;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.step{border:1px solid var(--line);border-radius:22px;padding:20px 18px 24px;background:rgba(19,32,43,.55)}
+.step .num{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font:700 34px/50px Saad,serif;margin:0 auto 8px}
+.step b{display:block;font-weight:700;font-size:24px;color:var(--cream)}
+.step span{color:var(--sand);font-size:18px;line-height:1.75;display:block}
+.note{color:var(--sand);font-size:18px;margin-top:18px}
+.tale{max-width:760px;margin:14px auto 0;font-size:21px;line-height:2.05}
+.tale .v{font:400 clamp(24px,3.2vw,33px)/1.9 Naskh,Saad,serif;color:var(--gold);margin:14px 0 18px}
+.tale .v div:nth-child(odd){text-align:right;padding-inline-end:16%}
+.tale .v div:nth-child(even){text-align:left;padding-inline-start:16%}
+.tale .src{font-size:16.5px;color:var(--sand)}
+.plaque{max-width:560px;margin:26px auto 0;background:var(--cream);color:var(--ink);border-radius:30px;padding:26px 24px 30px;box-shadow:0 0 0 5px var(--red),0 0 0 6.5px var(--gold)}
+.plaque h3{color:var(--red);font-size:54px}
+.plaque .w{font-size:18px;color:#5b5236}
+.plaque .names{font-weight:700;font-size:31px;line-height:1.75}
+.plaque .by{color:var(--red);font-size:19px;margin-top:8px;line-height:1.8}
+footer{text-align:center;color:var(--sand);font-size:17px;padding:44px 0 190px}
+footer a{text-decoration:none;direction:ltr;unicode-bidi:isolate}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr;gap:26px}
+  .lan .box{max-width:560px;min-width:0;margin:0 auto}
+  .idle .tch{display:block}.idle .dsk{display:none}
+  .steps{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  #card{position:fixed;inset-inline:0;bottom:8px;z-index:20;margin:0 auto;width:calc(100% - 16px);padding:8px 16px 12px;border-radius:22px;min-height:112px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1.5px var(--gold2),0 14px 40px rgba(0,0,0,.55)}
+  #card.away{transform:translateY(140%);opacity:0;pointer-events:none}
+  .vs{margin-top:0;line-height:1.6;font-size:clamp(21px,6vw,27px)}.vs .b{margin-top:0}
+  .vs.two{font-size:19px}.vs.two .tag{margin-top:4px;padding-top:2px;line-height:1.3}
+  .idle{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="k">لوحةٌ واحدة من لوحتين متصلتين</div>
+    <h1>القنديل العلوي</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <p>مرّر على أيّ <span>غصنٍ</span> ليُضيء، ويظهر بيتُه كاملاً</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <figure class="lan" data-q="q1"><div class="box"></div>
+      <figcaption><h2>اللوحة الأولى</h2><span class="n">٢١ بيتاً</span><button class="btn" type="button" aria-pressed="false">اقلب اللوحة</button></figcaption></figure>
+    <aside id="card" aria-live="polite"><div id="cardIn"></div></aside>
+    <figure class="lan" data-q="q2"><div class="box"></div>
+      <figcaption><h2>اللوحة الثانية</h2><span class="n">٢٣ بيتاً</span><button class="btn" type="button" aria-pressed="false">اقلب اللوحة</button></figcaption></figure>
+  </main>
+
+  <section class="sec" id="how">
+    <h3>كيف يُقرأ؟</h3>
+    <div class="steps">
+      <div class="step"><div class="num">١</div><b>ابدأ من أسفل الجذع</b><span>الجذع بيتٌ من الشعر، يُقرأ صاعداً من قاعدة القنديل إلى رأسه</span></div>
+      <div class="step"><div class="num">٢</div><b>قف عند أيّ كلمة</b><span>من كل كلمة يخرج غصنان، غصنٌ إلى اليسار وغصنٌ إلى اليمين</span></div>
+      <div class="step"><div class="num">٣</div><b>امضِ مع الغصن</b><span>يكتمل لك بيتٌ جديد على القافية نفسها، والزهرة الحمراء تفصل الشطرين</span></div>
+    </div>
+    <p class="note">الأغصان اليمنى مكتوبة مقلوبة، فاضغط «اقلب اللوحة» لتقرأها على القنديل نفسه</p>
+  </section>
+
+  <section class="sec" id="tale">
+    <h3>الحكاية</h3>
+    <div class="tale">
+      <p>ضاقت الحال بالشاعر شريف بن فلاح الكاظمي، فقصد حرم أمير المؤمنين عليه السلام في النجف، ووقف عند الضريح وأنشد</p>
+      <div class="v"><div>أبا حسنٍ ومثلك من ينادى</div><div>لكشف الضرّ والهول الشديدِ</div><div>أتصرع في الوغى عمرو ابن ودٍّ</div><div>وتقتل مرحباً بطل اليهودِ</div></div>
+      <p>وكان في الحرم قنديلٌ من ذهب، فسأل الإمامَ أن يجود به عليه</p>
+      <div class="v"><div>ومن قنديل تبرٍ بات يجلو</div><div>سناه الهمّ عن قلب الوفودِ</div><div>فجُد لي يا عليُّ ببعض هذا</div><div>فإنّ التبر عندك كالصعيدِ</div></div>
+      <p>فسقط القنديل عليه، فأخذوه وأعادوه إلى مكانه، فوقع عليه ثانيةً، فكان له</p>
+      <p class="src">روته بعض كتب التراجم</p>
+      <p style="margin-top:26px">ثم شجّر السيد جعفر الحلي رحمه الله هذين البيتين، فصار كل بيتٍ جذعاً تتفرّع من كلماته أبياتٌ على قافيته. واللوحتان تستحضران ذلك القنديل المضاء في حرم أمير المؤمنين عليه السلام بالنجف الأشرف</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="plaque">
+      <h3>القنديل العلوي</h3>
+      <div class="w">عمل مشترك</div>
+      <div class="names">حيدر المعاتيق<br>مريم المعاتيق</div>
+      <div class="by">شعر شريف بن فلاح الكاظمي<br>وتشجير السيد جعفر الحلي</div>
+    </div>
+  </section>
+
+  <footer><a href="https://www.instagram.com/haydar.almaateeq/" rel="noopener">@haydar.almaateeq</a></footer>
+</div>
+
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg', D=window.QANDIL, PRE=new Set(['و','أ']);
+  const card=document.getElementById('cardIn');
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const dOf=l=>'M'+l.map(p=>p.join(',')).join('L');
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  // كلمات الجذع من a إلى b موصولةً، فالواو والهمزة تلتصقان بما بعدهما
+  const trunk=(L,a,b)=>{let s='';for(let i=a;i<=b;i++)s+=L.tok[i]+(PRE.has(L.tok[i])?'':' ');return s};
+  const glue=(t,rest)=>`<span class="g">${esc(t.trimEnd())}</span>${t.endsWith(' ')||!t?' ':''}${esc(rest)}`;
+  function verse(L,c){
+    if(c.text.length===2)return [glue(trunk(L,0,c.w),c.text[0]),esc(c.text[1])];
+    const a=`<span class="g">${esc(trunk(L,0,L.split-1).trim())}</span>`;
+    return [a, c.w>=L.split?glue(trunk(L,L.split,c.w),c.text[0]):esc(c.text[0])];
+  }
+  const rootVerse=L=>[`<span class="g">${esc(trunk(L,0,L.split-1).trim())}</span>`,`<span class="g">${esc(trunk(L,L.split,L.tok.length-1).trim())}</span>`];
+  const wordOf=(L,w)=>L.tok[w];
+  let swapN=0;
+  function show(html){card.innerHTML=html;card.classList.remove('swap');void card.offsetWidth;card.classList.add('swap')}
+  const IDLE='<div class="idle">مرّر على غصنٍ، أو على كلمةٍ من الجذع<small class="dsk">ليظهر البيت هنا</small><small class="tch">المسْه بإصبعك ليظهر البيت هنا</small></div>';
+  show(IDLE);
+
+  const all=[];
+  document.querySelectorAll('.lan').forEach(fig=>{
+    const q=fig.dataset.q, L=D[q], W=L.items.filter(i=>i.lay==='T'), byI={};L.items.forEach(i=>byI[i.i]=i);
+    const svg=el('svg',{viewBox:'0 0 1190.55 1190.55',role:'img','aria-label':L.title+' من القنديل العلوي'});
+    const gBody=el('g',{});gBody.innerHTML=L.body;svg.appendChild(gBody);
+    const x0=Math.min(...W.map(w=>w.bb[0]))-6, x1=Math.max(...W.map(w=>w.bb[2]))+6, yb=W[0].bb[3]+8;
+    const band=el('rect',{class:'band',x:x0,width:x1-x0,y:yb,height:.1,rx:14});svg.appendChild(band);
+    const gGlow=el('g',{}),gText=el('g',{}),gHit=el('g',{});svg.append(gGlow,gText,gHit);
+    const P={};L.items.forEach(it=>{const p=el('path',{d:it.d,class:it.lay==='T'?'tw':'br'});P[it.i]=p;gText.appendChild(p)});
+    const glows=L.chains.map(c=>{const g=el('path',{class:'glow',d:dOf(c.line)});gGlow.appendChild(g);return g});
+    fig.querySelector('.box').appendChild(svg);
+    // قصّ الإطار على حدود القنديل
+    const bb=gBody.getBBox(),pad=26;svg.setAttribute('viewBox',[bb.x-pad,bb.y-pad,bb.width+2*pad,bb.height+2*pad].join(' '));
+    glows.forEach(g=>{const n=Math.ceil(g.getTotalLength())+2;g.style.setProperty('--len',n);g.style.strokeDasharray=n});
+
+    const clear=()=>{svg.classList.remove('on');svg.querySelectorAll('.act,.soft').forEach(e=>e.classList.remove('act','soft'))};
+    const setBand=w=>{const y=W[w].bb[1]-8;band.setAttribute('y',y);band.setAttribute('height',yb-y)};
+    const lightTrunk=w=>{for(let i=0;i<=w;i++)P[W[i].i].classList.add('act')};
+    const side=s=>s==='L'?'الأيسر':'الأيمن';
+    function pickChain(k){
+      all.forEach(f=>f());svg.classList.add('on');
+      const c=L.chains[k];setBand(c.w);lightTrunk(c.w);
+      c.parts.forEach(i=>P[i].classList.add('act'));
+      glows[k].classList.remove('act');void glows[k].getBoundingClientRect();glows[k].classList.add('act');
+      const v=verse(L,c);
+      show(`<div class="cap">${L.title} · من كلمة <b>«${esc(wordOf(L,c.w))}»</b> · الغصن ${side(c.side)}</div><div class="vs"><div class="a">${v[0]}</div><div class="b">${v[1]}</div></div>`);
+    }
+    function pickWord(w){
+      all.forEach(f=>f());svg.classList.add('on');setBand(w);lightTrunk(w);
+      const cs=L.chains.map((c,k)=>[c,k]).filter(x=>x[0].w===w);
+      if(!cs.length){lightTrunk(W.length-1);setBand(W.length-1);const v=rootVerse(L);
+        show(`<div class="cap">${L.title} · <b>بيت الجذع</b></div><div class="vs"><div class="a">${v[0]}</div><div class="b">${v[1]}</div></div>`);return}
+      cs.forEach(([c,k])=>{c.parts.forEach(i=>P[i].classList.add('soft'));glows[k].classList.add('soft')});
+      show(`<div class="cap">${L.title} · من كلمة <b>«${esc(wordOf(L,w))}»</b> يتفرّع بيتان</div><div class="vs two">`+
+        cs.sort((a,b)=>a[0].side<b[0].side?-1:1).map(([c])=>{const v=verse(L,c);return `<div class="tag">${side(c.side)}</div><div class="row"><div class="a">${v[0]}</div><div class="b">${v[1]}</div></div>`}).join('')+'</div>');
+    }
+    all.push(clear);
+    L.chains.forEach((c,k)=>{
+      const v=verse(L,c).map(h=>h.replace(/<[^>]+>/g,'')).join(' … ');
+      const h=el('path',{class:'hit',d:dOf(c.line),tabindex:0,role:'button','aria-label':v});
+      const go=()=>pickChain(k);h.addEventListener('pointerenter',go);h.addEventListener('click',go);h.addEventListener('focus',go);gHit.appendChild(h);
+    });
+    W.forEach((w,k)=>{
+      const top=k<W.length-1?(w.bb[1]+W[k+1].bb[3])/2:w.bb[1]-8, bot=k?(w.bb[3]+W[k-1].bb[1])/2:yb;
+      const r=el('rect',{class:'thit',x:x0,width:x1-x0,y:top,height:bot-top,tabindex:0,role:'button','aria-label':'كلمة الجذع '+wordOf(L,k)});
+      const go=()=>pickWord(k);r.addEventListener('pointerenter',go);r.addEventListener('click',go);r.addEventListener('focus',go);gHit.appendChild(r);
+    });
+    const btn=fig.querySelector('.btn');
+    btn.addEventListener('click',()=>{const f=fig.classList.toggle('flip');btn.setAttribute('aria-pressed',f);btn.textContent=f?'أعِد اللوحة':'اقلب اللوحة'});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){all.forEach(f=>f());show(IDLE)}});
+  // البطاقة تظهر مع القنديلين فقط
+  const cardBox=document.getElementById('card');
+  new IntersectionObserver(es=>es.forEach(e=>cardBox.classList.toggle('away',!e.isIntersecting)),{rootMargin:'-10% 0px -25% 0px'}).observe(document.getElementById('stage'));
+})();
+</script>
+</body>
+</html>
